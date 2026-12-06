@@ -9,11 +9,12 @@ local flySpeed = 50
 local bodyVelocity = nil
 local bodyGyro = nil
 
--- Create Mobile-Friendly GUI
+-- Create Mobile-Friendly GUI (Delta / Executor compatible)
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "MobileFlyGui"
 screenGui.ResetOnSpawn = false
-screenGui.Parent = player:WaitForChild("PlayerGui")
+screenGui.DisplayOrder = 999
+screenGui.Parent = (gethui and gethui()) or game:GetService("CoreGui") or player:WaitForChild("PlayerGui")
 
 local mainFrame = Instance.new("Frame")
 mainFrame.Size = UDim2.new(0, 150, 0, 85)
@@ -139,7 +140,6 @@ RunService.RenderStepped:Connect(function()
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not rootPart or not humanoid or not bodyVelocity or not bodyGyro then return end
 
-	-- Convert mobile thumbstick movement relative to camera angle
 	local moveDir = humanoid.MoveDirection
 	if moveDir.Magnitude > 0 then
 		local camCF = camera.CFrame
